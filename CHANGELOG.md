@@ -2,6 +2,29 @@
 
 All notable changes to FynBus Chronicle are documented here.
 
+## 1.28.1 — 2026-12-05
+
+### Security
+- **Pakkerne er opdateret.** Ingen af de låste pakker havde kendte sårbarheder (`pip-audit` og `npm audit`), men de
+  ventende opdateringer er nu samlet i én version i stedet for at hobe sig op som Dependabot-PR'er:
+  - **django-allauth 65.21.1 → 65.23.1** (login og SSO). Udgaverne indeholder en række sikkerhedsrettelser, bl.a.
+    strengere tjek af e-mailbekræftelse fra login-udbydere og reautentificering. Chronicle bruger ikke allauths
+    IdP-del, hvor de bagudinkompatible ændringer ligger, og `SOCIALACCOUNT_EMAIL_AUTHENTICATION` er slået fra.
+  - certifi 2026.11.20, charset-normalizer 3.5.3, Markdown 3.11.4, numpy 2.5.5, psycopg 3.3.9 og ruff 0.17.6 (kun
+    udvikling).
+  - **Node 20 → 26** i byggetrinnet til Tailwind (`docker/Dockerfile` og `docker/Dockerfile.dev`). Node 20 har ikke
+    fået sikkerhedsrettelser siden april 2026. Node findes ikke i det færdige image.
+  - Tailwinds byggeværktøjer er opdateret inden for version 3, og `postcss-selector-parser` er på 6.1.6, som lukker
+    en npm-advisory. Tailwind 4 er bevidst ikke taget med, fordi det kræver en omlægning af CSS-opsætningen.
+  - GitHub Actions er opdateret (checkout, setup-python, setup-node og Docker-actions), stadig låst til commits.
+    `zizmor` finder ingen fejl.
+- **Dependabot-advarsler og sikkerhedsopdateringer er slået til** på repoet. En pakke med en kendt sårbarhed giver nu
+  en advarsel og en markeret sikkerheds-PR i stedet for at drukne blandt de ugentlige versionsopdateringer.
+
+### Note
+- Django bliver på 5.2 (LTS med sikkerhedsrettelser til april 2028) og Python på 3.12 (til oktober 2028). Django 6.1,
+  Python 3.15, gunicorn 27 og Tailwind 4 er hver især en opgave for sig og er ikke med her.
+
 ## 1.28.0 — 2026-11-26
 
 ### Added
