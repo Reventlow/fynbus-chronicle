@@ -44,7 +44,7 @@ COPY requirements/lock/requirements-prod.txt ./requirements/lock/
 RUN pip install --no-cache-dir --require-hashes -r requirements/lock/requirements-prod.txt
 
 # Stage 3: Production image
-FROM python:3.12-slim AS production
+FROM python:3.15-slim AS production
 
 # Set environment variables
 ENV PYTHONDONTWRITEBYTECODE=1 \
