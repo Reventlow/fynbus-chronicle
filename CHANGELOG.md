@@ -2,6 +2,13 @@
 
 All notable changes to FynBus Chronicle are documented here.
 
+## 1.28.3 — 2026-12-07
+
+### Changed
+- **Kildelinket på en sag hedder nu "Kilde: …".** Knappen viste kun kildens navn, fx *Teamviewer ↗*, i svag grå
+  skrift, så det var svært at se, at det var linket til kilden. Nu står der *Kilde: Teamviewer ↗* (eller bare
+  *Kilde ↗*, når sagen ikke har et kildenavn). Sårbarhedssiden følger med: *Kilde: Harbinger ↗* for Harbinger-links.
+
 ## 1.28.2 — 2026-12-07
 
 ### Fixed

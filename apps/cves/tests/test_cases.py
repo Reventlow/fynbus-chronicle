@@ -438,7 +438,14 @@ class TestSourceAndReference:
         assert "via CFCS" in body
         assert "CFCS-advarsel 2026-10-24" in body
         assert "Ingen CVE" in body
-        assert "CFCS ↗" in body
+        # The link button says it is the source, not just the source's name (1.28.3).
+        assert "Kilde: CFCS ↗" in body
+
+    def test_source_link_without_source_name_reads_kilde(self, editor_client, case):
+        case.source, case.source_url = "", "https://example.test/advisory"
+        case.save()
+        body = editor_client.get(case.get_absolute_url()).content.decode()
+        assert "https://example.test/advisory" in body and "Kilde ↗" in body
 
     def test_harbinger_source_reads_as_a_name(self, case):
         case.source = "harbinger"
