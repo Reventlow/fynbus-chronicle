@@ -195,3 +195,11 @@ def test_api_refuses_solving_a_sag_with_open_tasks(client, case, write_key, edit
 def test_api_read_key_cannot_create_tasks(client, case, read_key):
     response = _api(client, read_key, "post", reverse("api:cve-case-task-create", args=[case.pk]), {"title": "x"})
     assert response.status_code == 403
+
+
+def test_long_task_title_wraps_instead_of_cutting_off(editor_client, case, editor):
+    """A delopgave title is often a host list; the sag page must show all of it (1.28.3)."""
+    title = "KASSE1, KASSE2, KASSE3, KASSE4, FBLAP-PPW22, FBROBOT01, FBROBOT02, FBLAP-XYZ99"
+    CVETask.add(case, title=title, user=editor)
+    body = editor_client.get(case.get_absolute_url()).content.decode()
+    assert f'<div class="incident-title is-wrapped">{title}</div>' in body

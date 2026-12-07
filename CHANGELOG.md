@@ -8,6 +8,8 @@ All notable changes to FynBus Chronicle are documented here.
 - **Kildelinket på en sag hedder nu "Kilde: …".** Knappen viste kun kildens navn, fx *Teamviewer ↗*, i svag grå
   skrift, så det var svært at se, at det var linket til kilden. Nu står der *Kilde: Teamviewer ↗* (eller bare
   *Kilde ↗*, når sagen ikke har et kildenavn). Sårbarhedssiden følger med: *Kilde: Harbinger ↗* for Harbinger-links.
+- **Delopgavens titel vises nu i fuld længde.** En lang titel, fx en liste over berørte maskiner, blev klippet af
+  med "…" efter én linje. Nu brydes den over flere linjer, så hele teksten kan læses.
 
 ## 1.28.2 — 2026-12-07
 
