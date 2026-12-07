@@ -19,7 +19,7 @@
   {% for task in case_tasks %}
     <div class="incident-row" id="task-{{ task.pk }}" style="grid-template-columns: minmax(0, 1fr){% if is_editor %} auto{% endif %};">
       <div style="min-width: 0;">
-        <div class="incident-title">{{ task.title }}</div>
+        <div class="incident-title is-wrapped">{{ task.title }}</div>
         <div class="incident-meta">
           <span>{{ task.get_status_display }}</span>
           {% if task.assignee %}<span> · {% if task.assignee_id == user.pk %}<strong>Dig</strong>{% else %}{{ task.assignee.get_full_name|default:task.assignee.username }}{% endif %}</span>{% endif %}

@@ -48,7 +48,7 @@
         <a href="{{ cve.cvefeed_url }}" target="_blank" rel="noopener" class="btn btn-sm btn-ghost">cvefeed.io ↗</a>
       {% endif %}
       {% if cve.source_url %}
-        <a href="{{ cve.source_url }}" target="_blank" rel="noopener" class="btn btn-sm btn-ghost">{% if cve.source == 'harbinger' %}Harbinger{% else %}Kilde{% endif %} ↗</a>
+        <a href="{{ cve.source_url }}" target="_blank" rel="noopener" class="btn btn-sm btn-ghost">Kilde{% if cve.source == 'harbinger' %}: Harbinger{% endif %} ↗</a>
       {% endif %}
       {% if is_editor %}
         <a href="{% url 'cves:edit' cve.pk %}" class="btn btn-sm">Rediger</a>

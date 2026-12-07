@@ -80,6 +80,7 @@ class TestDetail:
         )
         body = editor_client.get(reverse("cves:detail", args=[cve.pk])).content.decode()
         assert "https://harbinger.example/v/1" in body
+        assert "Kilde: Harbinger ↗" in body
 
 
 class TestCreate:
