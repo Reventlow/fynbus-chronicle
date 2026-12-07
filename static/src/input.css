@@ -166,8 +166,12 @@ html[data-event="star-wars"] body::before {
   opacity: 0.06;
 }
 html[data-event="star-wars"].dark body::before { opacity: 0.10; }
-/* Keep page content above the starfield. */
-html[data-event="star-wars"] body > * { position: relative; z-index: 1; }
+/* Keep page content above the starfield. position: relative is enough: positioned
+   boxes with z-index auto paint in tree order, after body::before. Do NOT add a
+   z-index here (every skin copies this rule): z-index: 1 made .app-main its own
+   stacking context below the sidebar (50), so the z-index 60 dialogs inside it
+   (Tilføj åbne opgaver, Flet, PDF-visning) opened under the sidebar. */
+html[data-event="star-wars"] body > * { position: relative; }
 /* …but keep the sidebar sticky and on top so its settings popover can
    overlay main content. The body > * rule above has specificity (0,1,1) and would
    otherwise turn the sticky sidebar into a relative box at z-1, so it
@@ -321,7 +325,7 @@ html[data-event="pirate"] body::before {
 }
 html[data-event="pirate"].dark body::before { opacity: 0.09; }
 /* Keep page content above the pattern. */
-html[data-event="pirate"] body > * { position: relative; z-index: 1; }
+html[data-event="pirate"] body > * { position: relative; }
 /* Same sidebar stacking fix as Star Wars. */
 html[data-event="pirate"] body > .sidebar { position: sticky; z-index: 50; }
 
@@ -633,7 +637,7 @@ html[data-event="star-trek"] body::before {
   opacity: 0.05;
 }
 html[data-event="star-trek"].dark body::before { opacity: 0.10; }
-html[data-event="star-trek"] body > * { position: relative; z-index: 1; }
+html[data-event="star-trek"] body > * { position: relative; }
 html[data-event="star-trek"] body > .sidebar { position: sticky; z-index: 50; }
 
 /* Brand-mark glyph swap — Starfleet command delta on light, Klingon
@@ -760,7 +764,7 @@ html[data-event="halloween"] body::before {
   opacity: 0.09;
 }
 html[data-event="halloween"].dark body::before { opacity: 0.16; }
-html[data-event="halloween"] body > * { position: relative; z-index: 1; }
+html[data-event="halloween"] body > * { position: relative; }
 html[data-event="halloween"] body > .sidebar { position: sticky; z-index: 50; }
 
 /* Brand mark: a jack-o'-lantern in light mode, a ghost in dark mode. */
@@ -842,7 +846,7 @@ html[data-event="halloween"] .halloween-banner {
   will-change: transform;
   animation: hw-cross var(--hw-ms) linear forwards;
 }
-/* Every day-theme sets body > * { position: relative; z-index: 1 } to keep
+/* Every day-theme sets body > * { position: relative } to keep
    content above its pattern; the actor is a child of <body> too, so win
    that back explicitly or it lands at the top of the page. */
 html body > .hw-actor { position: fixed; z-index: 70; }
@@ -1240,7 +1244,7 @@ html[data-event="alzheimer"] body::before {
   opacity: 0.06;
 }
 html[data-event="alzheimer"].dark body::before { opacity: 0.09; }
-html[data-event="alzheimer"] body > * { position: relative; z-index: 1; }
+html[data-event="alzheimer"] body > * { position: relative; }
 html[data-event="alzheimer"] body > .sidebar { position: sticky; z-index: 50; }
 
 /* Brand-mark glyph — a five-petalled florette for the forget-me-not,
@@ -1405,7 +1409,7 @@ html[data-event="christmas"].dark body::before { opacity: 0.22; }
   50%  { transform: translate3d(14px, 180px, 0); }
   100% { transform: translate3d(0, 360px, 0); }
 }
-html[data-event="christmas"] body > * { position: relative; z-index: 1; }
+html[data-event="christmas"] body > * { position: relative; }
 html[data-event="christmas"] body > .sidebar { position: sticky; z-index: 50; }
 
 /* Brand mark: a star (the top of the tree) in light mode, a snowflake in

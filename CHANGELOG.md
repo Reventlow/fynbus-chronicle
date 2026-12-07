@@ -2,6 +2,15 @@
 
 All notable changes to FynBus Chronicle are documented here.
 
+## 1.28.2 — 2026-12-07
+
+### Fixed
+- **Dialoger åbnede halvt skjult under sidemenuen, mens et dagstema var aktivt.** *Tilføj åbne opgaver fra tidligere
+  uger*, *Flet opgaver*, PDF-visningen på sårbarheder og dashboardets layout-dialog lagde sig bag sidemenuen, så
+  venstre side af dialogen og titlerne på opgaverne var skjult. Det gjaldt under alle dagstemaer (lige nu jul), ikke
+  til hverdag. Temaerne løftede hele indholdet op i et eget lag under sidemenuen; nu ligger dialogerne igen øverst,
+  og sneen og de andre mønstre bliver stadig bag indholdet.
+
 ## 1.28.1 — 2026-12-05
 
 ### Security
