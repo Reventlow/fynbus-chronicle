@@ -2,6 +2,15 @@
 
 All notable changes to FynBus Chronicle are documented here.
 
+## 1.28.4 — 2026-12-10
+
+### Fixed
+- **Tabeller lige under en tekstlinje blev vist som rå `|`-tegn.** En tabel, der står direkte under en linje tekst
+  uden tom linje imellem (sådan som Copilot, GitHub og Obsidian skriver dem), blev slået sammen med teksten ovenover
+  til ét afsnit fuld af lodrette streger. Nu bliver den vist som en rigtig tabel, på ugeloggen og i PDF-, HTML- og
+  mail-eksporterne. Tabeller inde i en kodeblok bliver stående som tekst, og en overskrift med `---` under bliver
+  ikke forvekslet med en tabel.
+
 ## 1.28.3 — 2026-12-07
 
 ### Changed

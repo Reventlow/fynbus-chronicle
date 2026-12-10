@@ -159,6 +159,41 @@ def _autolink(source: str) -> str:
     return "\n".join(out)
 
 
+# A GFM table: a header row with at least one pipe, then a delimiter row of
+# dashes (optionally colon-aligned) separated by pipes.
+_TABLE_HEADER = re.compile(r"^\s{0,3}\S.*\|")
+_TABLE_DELIMITER = re.compile(r"^\s{0,3}\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$")
+
+
+def _separate_tables(source: str) -> str:
+    """Put a blank line in front of a table that follows text directly.
+
+    GitHub, Obsidian and Copilot's output let a table start right under a
+    line of text ("Data fra Copilot:" then the header row). Python-Markdown
+    only sees a table when it opens a block of its own, so there the whole
+    table became pipes and ``<br>`` inside the paragraph above. Code fences
+    are left alone. The delimiter row must contain a pipe, so a setext
+    heading (``Titel`` over ``---``) is not mistaken for a table.
+    """
+    lines = source.splitlines()
+    out, in_fence = [], False
+    for i, line in enumerate(lines):
+        if _FENCE.match(line):
+            in_fence = not in_fence
+        elif (
+            not in_fence
+            and out
+            and out[-1].strip()
+            and i + 1 < len(lines)
+            and _TABLE_HEADER.match(line)
+            and "|" in lines[i + 1]
+            and _TABLE_DELIMITER.match(lines[i + 1])
+        ):
+            out.append("")
+        out.append(line)
+    return "\n".join(out)
+
+
 # Image size suffix: ``![billede|480](url)`` renders 480 px wide, the
 # convention Obsidian uses. The paste-image preview writes it; the number is
 # clamped so a typo cannot produce an absurd layout. CSS still caps every
@@ -248,7 +283,7 @@ def _render(value: str, *, inline_styles: bool) -> str:
     if inline_styles:
         md.treeprocessors.register(InlineStyleTreeprocessor(md), "chronicle_inline_styles", 1)
 
-    html = md.convert(_autolink(value))
+    html = md.convert(_autolink(_separate_tables(value)))
     if inline_styles:
         html = _style_code_blocks(html)
 
