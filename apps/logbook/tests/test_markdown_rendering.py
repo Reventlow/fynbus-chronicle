@@ -134,6 +134,53 @@ sudo install -d
         assert "start=" not in html
 
 
+class TestTableDirectlyUnderText:
+    """A table pasted right under a line of text, as GitHub and Copilot allow."""
+
+    SOURCE = (
+        "Data samlet ind med Copilot:\n"
+        "| Server | Version |\n"
+        "|---|---|\n"
+        "| FBSQL01 | 2019 |\n"
+        "\n"
+        "Hvad vi kører:\n"
+        "| Server    | IP |\n"
+        "|-----------|----|\n"
+        "| FBWSUS    | 10.0.0.1 |"
+    )
+
+    def test_both_tables_render(self):
+        html = render_markdown(self.SOURCE)
+
+        assert html.count("<table>") == 2
+        assert "<td>FBSQL01</td>" in html
+        assert "<p>Data samlet ind med Copilot:</p>" in html
+        assert "|---|" not in html
+
+    def test_exports_render_it_too(self):
+        html = render_markdown_inline(self.SOURCE)
+
+        assert html.count("<table") == 2
+
+    def test_setext_heading_is_not_a_table(self):
+        html = render_markdown("Titel\n---\nbrødtekst")
+
+        assert "<h2>Titel</h2>" in html
+        assert "<table" not in html
+
+    def test_pipes_inside_a_code_fence_are_left_alone(self):
+        html = render_markdown("```\ntekst\n| a | b |\n|---|---|\n```")
+
+        assert "<table" not in html
+        assert "| a | b |\ntekst" not in html
+        assert "tekst\n| a | b |" in html
+
+    def test_text_with_a_pipe_and_no_delimiter_stays_a_paragraph(self):
+        html = render_markdown("a | b\nc | d")
+
+        assert "<table" not in html
+
+
 class TestRawHtmlIsNeutralised:
     """Descriptions are user input; nothing in them should become markup."""
 
