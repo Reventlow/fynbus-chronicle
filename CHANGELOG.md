@@ -2,6 +2,13 @@
 
 All notable changes to FynBus Chronicle are documented here.
 
+## 1.28.5 — 2026-12-12
+
+### Security
+- **Sikkerhed: Django opgraderet til 5.2.20 (CVE-2026-132092).** Django 5.2.19 var sårbar over for SQL-injektion i
+  `range`- og `in`-opslag, når et alias eller en key transform indeholdt `%`. Kun Django er opdateret i de låste
+  pakker; mindstekravet er hævet til `Django>=5.2.20`, så en ældre 5.2 ikke kan komme med igen.
+
 ## 1.28.4 — 2026-12-10
 
 ### Fixed
