@@ -1,5 +1,5 @@
 # Core Django
-Django>=5.0,<6.0
+Django>=5.2.20,<6.0
 python-decouple>=3.8
 dj-database-url>=2.1.0
 
